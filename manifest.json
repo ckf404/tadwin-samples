@@ -65,32 +65,38 @@
    {
     "id": "13TFI7cZYrLx4tymNyzFZXPFhAaiYWqFU",
     "title": "رياضيات - أولى إعدادي - عربي",
-    "mb": 6.0
+    "mb": 6.0,
+    "path": "files/math/02.pdf"
    },
    {
     "id": "1tl78Yk6SwsBbwntiKfRgPGbh8-uIFkm3",
     "title": "رياضيات - تالتة إعدادي - عربي",
-    "mb": 5.0
+    "mb": 5.0,
+    "path": "files/math/04.pdf"
    },
    {
     "id": "1T4Bz4DeBAFe4ts-S1LNZz2f44vCRqVc-",
     "title": "رياضيات - تانية إعدادي - عربي",
-    "mb": 5.5
+    "mb": 5.5,
+    "path": "files/math/06.pdf"
    },
    {
     "id": "1C-Qg72KiB7gygLMHP0Qw9n6hsRA4xasF",
     "title": "رياضيات - خامسة ابتدائي - عربي",
-    "mb": 3.5
+    "mb": 3.5,
+    "path": "files/math/08.pdf"
    },
    {
     "id": "1LJFvDMz6rycngWhoFmYTxCyDwUg5TBnY",
     "title": "رياضيات - رابعة ابتدائي - عربي",
-    "mb": 3.9
+    "mb": 3.9,
+    "path": "files/math/10.pdf"
    },
    {
     "id": "1pAzUEED2czhyY6gpriI24DIPmkjJWAMA",
     "title": "رياضيات - سادسة ابتدائي - عربي",
-    "mb": 3.8
+    "mb": 3.8,
+    "path": "files/math/12.pdf"
    }
   ]
  },
@@ -105,32 +111,38 @@
    {
     "id": "1AmBcdyf3I32Vs3CYVuzDChjVErHHMDvf",
     "title": "رياضيات - أولى إعدادي - إنجليزي",
-    "mb": 5.5
+    "mb": 5.5,
+    "path": "files/math/01.pdf"
    },
    {
     "id": "16QVf2j9yB6RI9Kzch8X2G7n1E7M4oJDJ",
     "title": "رياضيات - تالتة إعدادي - إنجليزي",
-    "mb": 4.5
+    "mb": 4.5,
+    "path": "files/math/03.pdf"
    },
    {
     "id": "1zczvjEecjcsO_VhM9f3vwvYM1bOlMeO3",
     "title": "رياضيات - تانية إعدادي - إنجليزي",
-    "mb": 5.0
+    "mb": 5.0,
+    "path": "files/math/05.pdf"
    },
    {
     "id": "1jHt_A133nvbJRo61l0CmvM4ngLMARybb",
     "title": "رياضيات - خامسة ابتدائي - إنجليزي",
-    "mb": 3.2
+    "mb": 3.2,
+    "path": "files/math/07.pdf"
    },
    {
     "id": "133k9vWbg8tyoM8VtAiTgivzsf_pdp_Xh",
     "title": "رياضيات - رابعة ابتدائي - إنجليزي",
-    "mb": 3.7
+    "mb": 3.7,
+    "path": "files/math/09.pdf"
    },
    {
     "id": "1dO7zghGpxTOYUbW2FnuNnvCIRTr4IxoC",
     "title": "رياضيات - سادسة ابتدائي - إنجليزي",
-    "mb": 3.4
+    "mb": 3.4,
+    "path": "files/math/11.pdf"
    }
   ]
  },
@@ -235,7 +247,8 @@
    {
     "id": "1D7ztyywSQgk2uYxBZkPtJzvctGG_eJ8Q",
     "title": "01 الكيمياء عربي - تانية بكالوريا",
-    "mb": 2.1
+    "mb": 2.1,
+    "path": "files/chem/01.pdf"
    }
   ]
  },
@@ -250,7 +263,8 @@
    {
     "id": "1tcAtP3N7xZVYP1ObuMPkgD8F7ecgPSya",
     "title": "02 الكيمياء لغات (English) - تانية بكالوريا",
-    "mb": 1.5
+    "mb": 1.5,
+    "path": "files/chem/02.pdf"
    }
   ]
  },
@@ -265,7 +279,8 @@
    {
     "id": "1qyILsGkVSyx1AfIJcEpe5FUdobLgUHsO",
     "title": "الفيزياء عربي - تانية بكالوريا",
-    "mb": 5.5
+    "mb": 5.5,
+    "path": "files/phys/02.pdf"
    }
   ]
  },
@@ -280,7 +295,8 @@
    {
     "id": "1UZGAzR-ucvsJEEi6J0QVZvag_3VfIfrf",
     "title": "الفيزياء إنجليزي - تانية بكالوريا",
-    "mb": 2.1
+    "mb": 2.1,
+    "path": "files/phys/01.pdf"
    }
   ]
  },

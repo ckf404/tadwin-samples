@@ -83,8 +83,9 @@ for idx, m in enumerate(M):
     os.makedirs(f'files/{k}', exist_ok=True)
     rows = ''
     for n, p in enumerate(m['pdfs'], 1):
-        path = f'files/{k}/{n:02d}.pdf'
-        get(p['id'], path)
+        path = p.get('path') or f'files/{k}/{n:02d}.pdf'
+        if not p.get('path'):
+            get(p['id'], path)
         t = html.escape(p['title'])
         msg = ('السلام عليكم 👋\nعايز أطلب الملف ده من موقع تدوين:\n\n'
                '📚 المادة: ' + m['name'] + '\n'
