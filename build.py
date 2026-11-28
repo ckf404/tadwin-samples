@@ -18,7 +18,8 @@ try:
 except ImportError:
     pass
 PAPER = {'rel': {'أولى ابتدائي': 100, 'تانية ابتدائي': 100, 'تالتة ابتدائي': 100, 'رابعة ابتدائي': 130, 'خامسة ابتدائي': 130, 'سادسة ابتدائي': 130,
-                 'أولى إعدادي': 150, 'تانية إعدادي': 150, 'تالتة إعدادي': 170, 'أولى ثانوي': 130, 'تالتة ثانوي': 200}}
+                 'أولى إعدادي': 150, 'تانية إعدادي': 150, 'تالتة إعدادي': 170, 'أولى ثانوي': 130, 'تالتة ثانوي': 200},
+         'phys-ar': {'تانية بكالوريا': 300}, 'phys-en': {'تانية بكالوريا': 395}}
 data = []
 for i, s in enumerate(CATALOG):
     gl = []
@@ -82,11 +83,11 @@ s.grades.forEach(function(g,j){var p=priceOf(m,g);if(m==='paper'&&!p)return;h+='
 if(m==='pdf'||s.key==='rel')h+='<button class="tg" data-cv="1">🖼️ شوف قائمة الأسعار كاملة</button><div id="cvw"></div>';h+='</div>';app.innerHTML=h;
 var b=app.querySelector('[data-cv]');if(b)b.onclick=function(){var w=document.getElementById('cvw');w.innerHTML=w.innerHTML?'':'<img class="cv" src="'+s.cover+'" alt="قائمة الأسعار">'}}
 function grade(m,i,j){var s=D[i],g=s.grades[j],p=priceOf(m,g),inc=find(m,i,j)>=0,h='<button class="back" data-h="#/'+pre(m)+i+'">⬅️ رجوع للصفوف</button><div class="ban" style="--c:'+s.color+'"><b>'+e(s.name)+'</b><span>'+e(g.g)+(m==='paper'?' - 📕 ورقي':' - 📄 PDF')+'</span></div><div style="--c:'+s.color+'">';
-if(p)h+='<div class="price" style="--c:'+s.color+'"><small>'+(m==='paper'?'السعر (مطبوع A4 غلاف كامل)':'السعر')+'</small><b>'+e(p)+'</b></div>';
+if(p)h+='<div class="price" style="--c:'+s.color+'"><small>'+(m==='paper'?(s.key==='rel'?'السعر (مطبوع A4 غلاف كامل)':'السعر (الملزمة ورقي)'):'السعر')+'</small><b>'+e(p)+'</b></div>';
 else if(m==='paper')h+='<div class="nof">السعر الورقي بيتأكد عند الطلب، اضغط اطلب واسألنا 👇</div>';
 if(m==='pdf'&&g.rows.length){h+='<div class="box"><b>الأسعار</b><table>';g.rows.forEach(function(r){h+='<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>'});h+='</table></div>'}
 var d=m==='pdf'?g.details.slice():[];if(g.file&&m==='pdf'){d.push('العينة: '+(g.pages?g.pages+' صفحة':'PDF')+(g.mb?' - '+g.mb+' MB':''))}
-if(m==='paper'&&p)d.push('نسخة مطبوعة A4 بغلاف كامل');
+if(m==='paper'&&p)d.push(s.key==='rel'?'نسخة مطبوعة A4 بغلاف كامل':'نسخة ورقية مطبوعة');
 if(d.length){h+='<div class="box"><b>التفاصيل</b><ul>';d.forEach(function(x){h+='<li>'+e(x)+'</li>'});h+='</ul></div>'}
 if(g.file){h+='<div class="acts"><a class="o" href="'+g.file+'" target="_blank">📄 فتح العينة</a>'+(m==='pdf'?'<a class="d" href="'+g.file+'" download>⬇️ تحميل</a>':'')+'</div>'}else{h+='<div class="nof">العينة المجانية للصف ده مش متاحة دلوقتي</div>'}
 h+='<button class="big a'+(inc?' on':'')+'" data-add="'+i+'/'+j+'">'+(inc?'✅ في طلبي (اضغط للإزالة)':'➕ ضيف لطلبي')+'</button>';
