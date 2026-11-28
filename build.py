@@ -1,8 +1,11 @@
 import json, os, glob, subprocess, html
+from urllib.parse import quote
 M = json.load(open('manifest.json', encoding='utf-8'))
 for f in glob.glob('d-*.js'):
     os.remove(f)
 os.makedirs('img', exist_ok=True)
+PAGE = '61595521358099'
+BASE = 'https://ckf404.github.io/tadwin-samples'
 def get(i, out):
     if os.path.exists(out) and os.path.getsize(out) > 1000:
         return
@@ -20,8 +23,10 @@ def redact_phone():
         from PIL import Image
     from collections import Counter
     W = {'acc': (250, 1000, 1705, 1754), 'biz': (250, 1000, 1705, 1754),
-         'ar': (200, 900, 1610, 1685), 'chem': (200, 900, 1680, 1750),
-         'math': (200, 900, 1700, 1765), 'psy': (20, 1060, 1435, 1485),
+         'ar': (200, 900, 1610, 1685), 'chem-ar': (200, 900, 1680, 1750),
+         'chem-en': (200, 900, 1680, 1750),
+         'math-ar': (200, 900, 1700, 1765), 'math-en': (200, 900, 1700, 1765),
+         'psy': (20, 1060, 1435, 1485),
          'rel': (250, 850, 1140, 1190), 'sci': (150, 950, 1650, 1700),
          'soc': (200, 900, 1620, 1675)}
     for k, (x0, x1, y0, y1) in W.items():
@@ -44,24 +49,27 @@ def redact_phone():
             for y in range(max(by0, 0), min(by1, im.height)):
                 px[x, y] = bg
         im.save(p)
-    p = 'img/phys.jpg'
-    try:
-        im = Image.open(p).convert('RGB')
-    except Exception:
-        return
-    px = im.load()
-    if sum(px[x, 1200][0] > 200 for x in range(200, 600)) > 20:
-        from PIL import ImageDraw
-        m = Image.new('L', im.size, 0)
-        ImageDraw.Draw(m).rounded_rectangle((28, 1124, 838, 1241), radius=58, fill=255)
-        o = im.copy()
-        po = o.load()
-        for y in range(1124, 1242):
-            c = px[158, y]
-            for x in range(28, 839):
-                po[x, y] = c
-        im.paste(o, (0, 0), m)
-        im.save(p, quality=92)
+    for k in ('phys', 'phys-ar', 'phys-en'):
+        p = f'img/{k}.jpg'
+        if not os.path.exists(p):
+            continue
+        try:
+            im = Image.open(p).convert('RGB')
+        except Exception:
+            continue
+        px = im.load()
+        if sum(px[x, 1200][0] > 200 for x in range(200, 600)) > 20:
+            from PIL import ImageDraw
+            m = Image.new('L', im.size, 0)
+            ImageDraw.Draw(m).rounded_rectangle((28, 1124, 838, 1241), radius=58, fill=255)
+            o = im.copy()
+            po = o.load()
+            for y in range(1124, 1242):
+                c = px[158, y]
+                for x in range(28, 839):
+                    po[x, y] = c
+            im.paste(o, (0, 0), m)
+            im.save(p, quality=92)
 
 redact_phone()
 COLORS = ['#1f3a8a', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#0369a1', '#4d7c0f', '#a21caf']
@@ -78,7 +86,17 @@ for idx, m in enumerate(M):
         path = f'files/{k}/{n:02d}.pdf'
         get(p['id'], path)
         t = html.escape(p['title'])
-        rows += f'<div class="row"><div class="t">{t}<small>PDF - {p["mb"]} MB</small></div><div class="b"><a class="o" href="{path}" target="_blank">فتح</a><a class="d" href="{path}" download>تحميل</a></div></div>'
+        msg = ('السلام عليكم 👋\nعايز أطلب الملف ده من موقع تدوين:\n\n'
+               '📚 المادة: ' + m['name'] + '\n'
+               '📄 الملف: ' + p['title'] + '\n'
+               '🔗 ' + BASE + '/' + path)
+        href = 'https://m.me/' + PAGE + '?text=' + quote(msg, safe='')
+        rows += ('<div class="row"><div class="t">' + t + f'<small>PDF - {p["mb"]} MB</small></div>'
+                 '<div class="b">'
+                 f'<a class="o" href="{path}" target="_blank">فتح</a>'
+                 f'<a class="d" href="{path}" download>تحميل</a>'
+                 f'<a class="r" href="{href}" target="_blank" rel="noopener" data-msg="{html.escape(msg, quote=True)}">🛒 اطلب الملف ده</a>'
+                 '</div></div>')
     nm = html.escape(m['name'])
     cards += f'<section class="card" data-key="{k}" style="--c:{col}"><h2>{nm}</h2><div class="cb"><img src="{cov}" alt="{nm}" loading="lazy">{rows}</div></section>'
     chips += f'<label class="chip"><input type="checkbox" value="{k}"><span class="dot" style="background:{col}"></span><span>{nm}</span></label>'
@@ -98,7 +116,9 @@ main{max-width:520px;margin:0 auto;padding:12px 16px}
 .card h2{margin:0;padding:14px;font-size:23px;color:#fff;background:var(--c);text-align:center}.cb{padding:14px}
 .card img{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:10px}
 .row{border-top:1px solid #e3e7f0;padding:10px 0}.t{font-size:16px;font-weight:bold;margin-bottom:8px}.t small{display:block;font-weight:normal;color:#667;font-size:13px;margin-top:2px}
-.b{display:flex;gap:8px}.b a{flex:1;text-align:center;text-decoration:none;font-size:17px;font-weight:bold;padding:12px;border-radius:10px;color:#fff}.o{background:#16a34a}.d{background:#1f3a8a}
+.b{display:flex;gap:6px}.b a{flex:1;text-align:center;text-decoration:none;font-size:16px;font-weight:bold;padding:12px 4px;border-radius:10px;color:#fff;white-space:nowrap}.o{background:#16a34a}.d{background:#1f3a8a}.b a.r{flex:1.45;background:#1877f2;font-size:14px}
+#ts{position:fixed;right:12px;left:12px;bottom:16px;background:#0f172a;color:#fff;font-size:14px;line-height:1.6;padding:12px 14px;border-radius:12px;box-shadow:0 8px 20px #0005;opacity:0;transform:translateY(16px);transition:.25s;pointer-events:none;z-index:20;text-align:center}
+#ts.on{opacity:1;transform:none}
 .fo{display:block;background:#1877f2;color:#fff;text-decoration:none;text-align:center;font-size:19px;font-weight:bold;padding:14px;border-radius:12px;max-width:488px;margin:0 auto 40px}
 .empty{text-align:center;padding:30px;font-weight:bold}
 #ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:14px}#ov.on{display:flex}
@@ -111,11 +131,16 @@ main{max-width:520px;margin:0 auto;padding:12px 16px}
 JS = '''(function(){var ov=document.getElementById('ov'),boxes=[].slice.call(ov.querySelectorAll('input')),cards=[].slice.call(document.querySelectorAll('.card')),em=document.getElementById('em');
 function apply(sel){var n=0;cards.forEach(function(c){var s=!sel||sel.indexOf(c.dataset.key)>-1;c.style.display=s?'':'none';if(s)n++});em.style.display=n?'none':'block'}
 function save(sel){try{localStorage.setItem('tw_sel',JSON.stringify(sel))}catch(e){}}
-function open(){var s=null;try{s=JSON.parse(localStorage.getItem('tw_sel'))}catch(e){}boxes.forEach(function(b){b.checked=!s||s.indexOf(b.value)>-1});ov.classList.add('on')}
+function open(){var s=null;try{s=JSON.parse(localStorage.getItem('tw_sel'))}catch(e){}boxes.forEach(function(b){b.checked=false});ov.classList.add('on')}
 function close(){ov.classList.remove('on')}
 document.getElementById('all').onclick=function(){save(null);apply(null);close()};
 document.getElementById('go').onclick=function(){var sel=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});if(!sel.length){alert('اختار مادة واحدة على الأقل');return}if(sel.length==boxes.length){save(null);apply(null)}else{save(sel);apply(sel)}close()};
 document.getElementById('chg').onclick=open;
+var ts=document.getElementById('ts'),tid;
+function toast(m){ts.textContent=m;ts.classList.add('on');clearTimeout(tid);tid=setTimeout(function(){ts.classList.remove('on')},7000)}
+function copy(txt,after){function fb(){var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);toast(ok?'تم نسخ الرسالة ✅ لو مش ظاهرة في المحادثة، اعمل لصق (Paste) في الخانة':'الرسالة جاهزة تحت: انسخها والصقها في المحادثة');after()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('تم نسخ الرسالة ✅ لو مش ظاهرة في المحادثة، اعمل لصق (Paste) في الخانة');after()},fb)}else{fb()}}
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.r'):null;if(!a)return;var m=a.getAttribute('data-msg');if(!m)return;e.preventDefault();var u=a.href;copy(m,function(){setTimeout(function(){location.href=u},1300)})});
 var s=null;try{s=JSON.parse(localStorage.getItem('tw_sel'))}catch(e){}
 if(s&&s.length){apply(s)}else{apply(null);open()}})();'''
 page = '''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تدوين | عينات الملازم الدراسية</title>''' + fav + '<style>' + CSS + '</style></head><body>' \
@@ -124,5 +149,6 @@ page = '''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
  + '<main>' + cards + '<div class="empty" id="em" style="display:none">مفيش مواد مختارة</div></main>' \
  + '<a class="fo" href="https://www.facebook.com/share/19td5gaSTP/" target="_blank" rel="noopener">🛒 اطلب الآن عن طريق صفحتنا على فيسبوك</a>' \
  + '<div id="ov"><div class="md"><h3>اختار المواد اللي عايز تشوفها</h3><div class="lst">' + chips + '</div><div class="act"><button class="all" id="all">عرض كل المواد</button><button class="go" id="go">عرض المختار</button></div></div></div>' \
+ + '<div id="ts" role="status" aria-live="polite"></div>' \
  + '<script>' + JS + '</script></body></html>'
 open('index.html', 'w', encoding='utf-8').write(page)
