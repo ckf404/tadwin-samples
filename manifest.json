@@ -98,7 +98,8 @@
     "mb": 3.8,
     "path": "files/math/12.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/math.png"
  },
  {
   "key": "math-en",
@@ -144,7 +145,8 @@
     "mb": 3.4,
     "path": "files/math/11.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/math.png"
  },
  {
   "key": "soc",
@@ -250,7 +252,8 @@
     "mb": 2.1,
     "path": "files/chem/01.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/chem.png"
  },
  {
   "key": "chem-en",
@@ -266,7 +269,8 @@
     "mb": 1.5,
     "path": "files/chem/02.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/chem.png"
  },
  {
   "key": "phys-ar",
@@ -282,7 +286,8 @@
     "mb": 5.5,
     "path": "files/phys/02.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/phys.jpg"
  },
  {
   "key": "phys-en",
@@ -298,7 +303,8 @@
     "mb": 2.1,
     "path": "files/phys/01.pdf"
    }
-  ]
+  ],
+  "cover_path": "img/phys.jpg"
  },
  {
   "key": "en",

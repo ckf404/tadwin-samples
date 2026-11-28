@@ -78,7 +78,7 @@ chips = ''
 for idx, m in enumerate(M):
     k = m['key']
     col = COLORS[idx % len(COLORS)]
-    cov = f"img/{k}.{m['cover']['ext']}"
+    cov = m.get('cover_path') or f"img/{k}.{m['cover']['ext']}"
     get(m['cover']['id'], cov)
     os.makedirs(f'files/{k}', exist_ok=True)
     rows = ''
