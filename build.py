@@ -7,7 +7,7 @@ def get(i, out):
     if os.path.exists(out) and os.path.getsize(out) > 1000:
         return
     for _ in range(3):
-        subprocess.run(['gdown', '--id', i, '-O', out, '-q'])
+        subprocess.run(['gdown', i, '-O', out, '-q'])
         if os.path.exists(out) and os.path.getsize(out) > 1000:
             return
     raise SystemExit('failed ' + i)
