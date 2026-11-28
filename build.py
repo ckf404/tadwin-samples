@@ -11,6 +11,59 @@ def get(i, out):
         if os.path.exists(out) and os.path.getsize(out) > 1000:
             return
     raise SystemExit('failed ' + i)
+def redact_phone():
+    import subprocess, sys
+    try:
+        from PIL import Image
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'])
+        from PIL import Image
+    from collections import Counter
+    W = {'acc': (250, 1000, 1705, 1754), 'biz': (250, 1000, 1705, 1754),
+         'ar': (200, 900, 1610, 1685), 'chem': (200, 900, 1680, 1750),
+         'math': (200, 900, 1700, 1765), 'psy': (20, 1060, 1435, 1485),
+         'rel': (250, 850, 1140, 1190), 'sci': (150, 950, 1650, 1700),
+         'soc': (200, 900, 1620, 1675)}
+    for k, (x0, x1, y0, y1) in W.items():
+        p = f'img/{k}.png'
+        try:
+            im = Image.open(p).convert('RGB')
+        except Exception:
+            continue
+        px = im.load()
+        cnt = Counter(px[x, y] for x in range(x0, x1, 3) for y in range(y0, y1, 3))
+        bg = cnt.most_common(1)[0][0]
+        def far(c):
+            return sum(abs(c[i] - bg[i]) for i in range(3)) > 60
+        pts = [(x, y) for x in range(x0, x1) for y in range(y0, y1) if far(px[x, y])]
+        if not pts:
+            continue
+        bx0 = min(a for a, b in pts) - 12; bx1 = max(a for a, b in pts) + 12
+        by0 = min(b for a, b in pts) - 8; by1 = max(b for a, b in pts) + 8
+        for x in range(max(bx0, 0), min(bx1, im.width)):
+            for y in range(max(by0, 0), min(by1, im.height)):
+                px[x, y] = bg
+        im.save(p)
+    p = 'img/phys.jpg'
+    try:
+        im = Image.open(p).convert('RGB')
+    except Exception:
+        return
+    px = im.load()
+    if sum(px[x, 1200][0] > 200 for x in range(200, 600)) > 20:
+        from PIL import ImageDraw
+        m = Image.new('L', im.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((28, 1124, 838, 1241), radius=58, fill=255)
+        o = im.copy()
+        po = o.load()
+        for y in range(1124, 1242):
+            c = px[158, y]
+            for x in range(28, 839):
+                po[x, y] = c
+        im.paste(o, (0, 0), m)
+        im.save(p, quality=92)
+
+redact_phone()
 COLORS = ['#1f3a8a', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#0369a1', '#4d7c0f', '#a21caf']
 cards = ''
 chips = ''
