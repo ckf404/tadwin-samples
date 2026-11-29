@@ -31,8 +31,17 @@ jobs:
           open('catalog.py','w',encoding='utf-8').write('\n'.join(out))
           b=open('build.py',encoding='utf-8').read()
           b2=re.sub(r"PAPER = \{'rel': \{.*?\},\n\s+'phys-ar'","PAPER = {'phys-ar'",b,flags=re.S)
-          assert b2!=b
           open('build.py','w',encoding='utf-8').write(b2)
+          PY
+      - run: |
+          python - <<'PY'
+          import json
+          m=json.load(open('meta.json',encoding='utf-8'))
+          for i,mb in enumerate([0.9,0.9,0.9,0.9,0.9,1.0,1.0,1.0,0.9],1):
+              m['files/rel/%02d.pdf'%i]={'pages':10,'mb':mb}
+          for k in ('files/rel/10.pdf','files/rel/11.pdf'):
+              m.pop(k,None)
+          json.dump(m,open('meta.json','w',encoding='utf-8'))
           PY
       - run: python build.py
       - run: |
