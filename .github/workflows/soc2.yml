@@ -1,0 +1,29 @@
+name: soc-offers
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  soc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: |
+          python - <<'PY'
+          s=open('catalog.py',encoding='utf-8').read()
+          old="'عروض الباكدجات في قائمة الأسعار'"
+          offers=['عروض الباكدجات:','ابتدائي 3 صفوف (رابعة وخامسة وسادسة): 500 ج بدل 600 ج','إعدادي 3 صفوف: 575 ج بدل 700 ج','ابتدائي + إعدادي (6 صفوف): 1000 ج بدل 1300 ج','صفّين ثانوي (تاريخ أولى ثانوي + تانية بكالوريا): 550 ج بدل 650 ج','إعدادي + ثانوي (5 صفوف): 1050 ج بدل 1350 ج','كل الصفوف (8 صفوف): 1450 ج بدل 1950 ج']
+          assert old in s
+          s=s.replace(old,', '.join(repr(x) for x in offers))
+          open('catalog.py','w',encoding='utf-8').write(s)
+          PY
+      - run: python build.py
+      - run: |
+          git config user.name "tadwin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Studies/History: bundle offers in description" || echo none
+          git push
