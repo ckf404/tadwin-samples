@@ -1,9 +1,7 @@
 import json, os, html
 from urllib.parse import quote
 from catalog import CATALOG
-PAGE = '61595521358099'
 BASE = 'https://ckf404.github.io/tadwin-samples'
-FB = 'https://www.facebook.com/share/19td5gaSTP/'
 COLORS = ['#1f3a8a', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#0369a1', '#4d7c0f', '#a21caf']
 META = {}
 if os.path.exists('meta.json'):
@@ -64,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;bord
 #dr .dh{display:flex;align-items:center;justify-content:space-between;padding:14px;background:#be123c;color:#fff;font-weight:bold;font-size:19px}#dr .dh button{border:0;background:#fff3;color:#fff;font-size:20px;width:38px;height:38px;border-radius:10px;cursor:pointer;font-family:inherit}
 #dr .db{flex:1;overflow-y:auto;padding:12px}#dr .df{padding:12px;border-top:1px solid #d5dbea;background:#fff}#dr .df .big{margin-bottom:8px}
 body{padding-bottom:20px}#ts{bottom:20px}'''
-JS = r'''(function(){var D=JSON.parse(document.getElementById('d').textContent),FB=%FB%,PAGE=%PAGE%,BASE=%BASE%,app=document.getElementById('app'),tabs=document.getElementById('tabs'),cb=document.getElementById('cb'),dr=document.getElementById('dr'),ov=document.getElementById('ov'),db=document.getElementById('db'),df=document.getElementById('df'),ts=document.getElementById('ts'),tid,KEY='tadwin_cart',lastMode='pdf';
+JS = r'''(function(){var D=JSON.parse(document.getElementById('d').textContent),BASE=%BASE%,app=document.getElementById('app'),tabs=document.getElementById('tabs'),cb=document.getElementById('cb'),dr=document.getElementById('dr'),ov=document.getElementById('ov'),db=document.getElementById('db'),df=document.getElementById('df'),ts=document.getElementById('ts'),tid,KEY='tadwin_cart',lastMode='pdf';
 var cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){cart=[]}if(!Array.isArray(cart))cart=[];
 cart=cart.filter(function(c){return c&&D[c.s]&&D[c.s].grades[c.g]&&(c.m==='pdf'||c.m==='paper')});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(x){}}
@@ -77,10 +75,7 @@ function line(c){var s=D[c.s],g=s.grades[c.g],p=priceOf(c.m,g);return (c.m==='pa
 function total(){var t=0;for(var i=0;i<cart.length;i++){var n=num(priceOf(cart[i].m,D[cart[i].s].grades[cart[i].g]));if(n==null)return null;t+=n}return t}
 function cartMsg(){var m='السلام عليكم 👋\nعايز أطلب من موقع تدوين:\n\n';cart.forEach(function(c,i){m+=(i+1)+') '+line(c)+'\n'});var t=total();if(t!=null)m+='\n💰 الإجمالي: '+t+' ج';return m}
 function oneMsg(m,s,g){var S=D[s],G=S.grades[g],p=priceOf(m,G);return 'السلام عليكم 👋\nعايز أطلب من موقع تدوين:\n\n'+(m==='paper'?'📕 النوع: ورقي (مطبوع)':'📄 النوع: PDF')+'\n📚 المادة: '+S.name+'\n🎓 الصف: '+G.g+(p?'\n💰 السعر: '+p:'')+(m==='pdf'&&G.file?'\n🔗 '+BASE+'/'+G.file:'')}
-function mlink(t){return 'https://m.me/'+PAGE+'?text='+encodeURIComponent(t)}
-var OKT='تم نسخ الرسالة ✅ لو مش ظاهرة في المحادثة، اعمل لصق (Paste) في الخانة';
-function copy(txt,after){function fb(){var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}document.body.removeChild(a);toast(ok?OKT:'الرسالة جاهزة: انسخها والصقها في المحادثة');after()}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(OKT);after()},fb)}else{fb()}}
+function mlink(t){return 'https://wa.me/201092977623?text='+encodeURIComponent(t)}
 function pre(m){return m==='paper'?'p/':''}
 function home(m){var h='<div class="step">1️⃣ اختار المادة</div><div class="grid">';D.forEach(function(s,i){if(m==='paper'&&!s.paper)return;var n=s.grades.filter(function(g){return m==='pdf'||g.pp}).length,sub=n+(n>2?' صفوف':' صف');h+='<button class="sb" style="--c:'+s.color+'" data-h="#/'+pre(m)+i+'"><span class="i">'+s.icon+'</span>'+e(s.name)+'<small>'+sub+'</small></button>'});app.innerHTML=h+'</div>'}
 function subj(m,i){var s=D[i],h='<button class="back" data-h="#/'+pre(m)+'">⬅️ رجوع للمواد</button><div class="ban" style="--c:'+s.color+'"><b>'+s.icon+' '+e(s.name)+'</b><span>'+(m==='paper'?'📕 كتب ورقية - ':'')+'2️⃣ اختار الصف</span></div><div style="--c:'+s.color+'">';
@@ -96,27 +91,25 @@ if(m==='paper'&&p)d.push(s.key==='rel'?'نسخة مطبوعة A4 بغلاف كا
 if(d.length){h+='<div class="box"><b>التفاصيل</b><ul>';d.forEach(function(x){h+='<li>'+e(x)+'</li>'});h+='</ul></div>'}
 if(g.file){h+='<div class="acts"><a class="o" href="'+g.file+'" target="_blank">📄 فتح العينة</a>'+(m==='pdf'?'<a class="d" href="'+g.file+'" download>⬇️ تحميل</a>':'')+'</div>'}else{h+='<div class="nof">العينة المجانية للصف ده مش متاحة دلوقتي</div>'}
 h+='<button class="big a'+(inc?' on':'')+'" data-add="'+i+'/'+j+'">'+(inc?'✅ في طلبي (اضغط للإزالة)':'➕ ضيف لطلبي')+'</button>';
-h+='<a class="big r" href="'+mlink(oneMsg(m,i,j))+'" target="_blank" rel="noopener" data-msg="'+e(oneMsg(m,i,j))+'">🛒 اطلب ده بس</a><a class="big s" href="'+FB+'" target="_blank" rel="noopener">اطلب من صفحتنا على فيسبوك</a></div>';app.innerHTML=h}
+h+='<a class="big r" href="'+mlink(oneMsg(m,i,j))+'" target="_blank" rel="noopener" data-msg="'+e(oneMsg(m,i,j))+'">🛒 اطلب ده بس</a></div>';app.innerHTML=h}
 function cartv(){var h='<button class="back" data-h="#/'+pre(lastMode)+'">⬅️ كمّل اختيار</button><div class="step">🛒 طلبي</div>';
 if(!cart.length){h+='<div class="box">طلبك فاضي. اختار مادة وصف وضيفهم لطلبك.</div>'}else{h+='<div class="box">';cart.forEach(function(c,k){h+='<div class="ci"><span>'+e(line(c))+'</span><button class="rm" data-rm="'+k+'" aria-label="إزالة">✖</button></div>'});var t=total();if(t!=null)h+='<div class="tot">الإجمالي: '+t+' ج</div>';h+='</div>';
-h+='<a class="big r" href="'+mlink(cartMsg())+'" target="_blank" rel="noopener" data-msg="'+e(cartMsg())+'">🛒 ابعت الطلب كله</a><a class="big s" href="'+FB+'" target="_blank" rel="noopener">اطلب من صفحتنا على فيسبوك</a><button class="tg" data-clear="1" style="--c:#be123c">🗑️ امسح الطلب</button>'}app.innerHTML=h}
+h+='<a class="big r" href="'+mlink(cartMsg())+'" target="_blank" rel="noopener" data-msg="'+e(cartMsg())+'">🛒 ابعت الطلب كله</a><button class="tg" data-clear="1" style="--c:#be123c">🗑️ امسح الطلب</button>'}app.innerHTML=h}
 function drawer(){var h='';if(!cart.length){h='<div class="box">طلبك فاضي. اختار مادة وصف وضيفهم لطلبك.</div>';df.innerHTML=''}else{cart.forEach(function(c,k){h+='<div class="ci"><span>'+e(line(c))+'</span><button class="rm" data-rm="'+k+'" aria-label="إزالة">✖</button></div>'});var t=total();if(t!=null)h+='<div class="tot">الإجمالي: '+t+' ج</div>';df.innerHTML='<a class="big r" href="'+mlink(cartMsg())+'" target="_blank" rel="noopener" data-msg="'+e(cartMsg())+'">🛒 ابعت الطلب كله</a><button class="tg" data-clear="1" style="--c:#be123c">🗑️ امسح الطلب</button>'}db.innerHTML=h;cb.style.display=cart.length?'block':'none';cb.textContent='🛒 طلبي ('+cart.length+')'}
 function dopen(o){dr.classList.toggle('on',o);ov.classList.toggle('on',o)}
 function chrome(r){var on=r.cart?'':r.m;tabs.innerHTML=r.cart?'':'<button class="tab'+(on==='pdf'?' on':'')+'" data-h="#/">📄 PDF</button><button class="tab'+(on==='paper'?' on':'')+'" data-h="#/p">📕 ورقي</button>';
 drawer()}
 function parse(){var a=location.hash.replace(/^#\/?/,'').split('/').filter(function(x){return x!==''});if(a[0]==='cart')return{cart:1,m:lastMode};var m='pdf';if(a[0]==='p'){m='paper';a.shift()}var s=a[0]!=null?+a[0]:null,g=a[1]!=null?+a[1]:null;if(s!=null&&(!D[s]||(m==='paper'&&!D[s].paper)))s=g=null;if(g!=null&&(!D[s].grades[g]||(m==='paper'&&!D[s].grades[g].pp)))g=null;return{m:m,s:s,g:g}}
 function route(){var r=parse();if(!r.cart)lastMode=r.m;if(r.cart)cartv();else if(r.s==null)home(r.m);else if(r.g==null)subj(r.m,r.s);else grade(r.m,r.s,r.g);chrome(r);window.scrollTo(0,0)}
-document.addEventListener('click',function(ev){var t=ev.target;var r=t.closest('a.r');
-if(r){ev.preventDefault();var u=r.href;copy(r.getAttribute('data-msg'),function(){setTimeout(function(){window.open(u,'_blank')||(location.href=u)},1300)});return}
-var x;if(x=t.closest('[data-h]')){location.hash=x.getAttribute('data-h');return}
+document.addEventListener('click',function(ev){var t=ev.target;var x;if(x=t.closest('[data-h]')){location.hash=x.getAttribute('data-h');return}
 if(x=t.closest('[data-add]')){var p=x.getAttribute('data-add').split('/'),m=parse().m,s=+p[0],g=+p[1],k=find(m,s,g);if(k>=0){cart.splice(k,1);toast('اتشالت من طلبك')}else{cart.push({m:m,s:s,g:g});toast('اتضافت لطلبك ✅ (عدد: '+cart.length+')')}save();route();return}
 if(x=t.closest('[data-rm]')){cart.splice(+x.getAttribute('data-rm'),1);save();drawer();route();return}
 if(t.closest('[data-clear]')){cart=[];save();drawer();route();dopen(false);return}
 if(t.closest('#cb')){dopen(true);return}
 if(t.closest('#ov')||t.closest('#dx')){dopen(false)}});
-window.addEventListener('hashchange',route);route()})();'''.replace('%FB%', json.dumps(FB)).replace('%PAGE%', json.dumps(PAGE)).replace('%BASE%', json.dumps(BASE))
+window.addEventListener('hashchange',route);route()})();'''.replace('%BASE%', json.dumps(BASE))
 page = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تدوين | عينات الملازم الدراسية</title><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><style>' + CSS + '</style></head><body>' \
  + '<header><img class="logo" src="logo.png" alt="تدوين"><h1>📚 تدوين</h1><p>اختار المادة والصف وشوف السعر والعينة</p></header>' \
- + '<div class="tabs" id="tabs"></div><main id="app"></main><a class="fo" href="' + FB + '" target="_blank" rel="noopener">🛒 اطلب الآن عن طريق صفحتنا على فيسبوك</a>' \
+ + '<div class="tabs" id="tabs"></div><main id="app"></main>' \
  + '<button id="cb" type="button"></button><div id="ov"></div><aside id="dr" aria-label="طلبي"><div class="dh"><span>🛒 طلبي</span><button type="button" id="dx" aria-label="إغلاق">✖</button></div><div class="db" id="db"></div><div class="df" id="df"></div></aside><div id="ts" role="status" aria-live="polite"></div><script id="d" type="application/json">' + DATA + '</script><script>' + JS + '</script></body></html>'
 open('index.html', 'w', encoding='utf-8').write(page)
