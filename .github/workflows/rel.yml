@@ -1,0 +1,43 @@
+name: rel-update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install gdown
+      - run: |
+          rm -f files/rel/*.pdf
+          for p in "01 1fbFPedPTrliREtfONSdAoPGBZCEuwax9" "02 12WuEc7EBeMcG2fA3neK8FDt5q98h6L_2" "03 1WRbauQIRQ2PZSEfy4vZ6aF9lhJUhea4-" "04 12AJhS7TSbrvJChVyy1ikSOvAWcCiV6xN" "05 1Z7wj8MD5a9V9VpFPR0qxr6F-gadxRrI9" "06 1fh9cv2S9gG6wiByybVueoF5Ed_Hy9iy2" "07 1tV4a5HQxfb2id1UawC8gXMsb5IkILLYo" "08 1_yDzhKnqVxM8zAYZnICBHxc_ylnkmeTe" "09 1aqlkz5dc8hEN7emalBecQ3poATLzDtvB"; do set -- $p; gdown --id $2 -O files/rel/$1.pdf; done
+          gdown --id 1b7rax1zTgR2xgRu1XBBiNB7a9EkfETos -O img/rel.png
+          ls -la files/rel img/rel.png
+      - run: |
+          python - <<'PY'
+          import re
+          c=open('catalog.py',encoding='utf-8').read().split('\n')
+          out=[]
+          for l in c:
+              if l.startswith('REL='):
+                  l="REL=[('أولى ابتدائي','01',70),('تانية ابتدائي','02',70),('تالتة ابتدائي','03',70),('رابعة ابتدائي','04',90),('خامسة ابتدائي','05',90),('سادسة ابتدائي','06',90),('أولى إعدادي','07',100),('تانية إعدادي','08',100),('تالتة إعدادي','09',100)]"
+              elif l.startswith('rel=['):
+                  l="rel=[g(n,'%d ج'%p,'files/rel/%s.pdf'%f,'ملزمة ليلة الامتحان - تربية دينية - %s'%n,['ملزمة ليلة الامتحان - 31 صفحة A4','ملخص + السور المقررة + خرائط ذهنية','أكثر من 110 سؤال وجواب + علامات كتاب الوزارة','ملف إجابات تفصيلية مرفق','التسليم PDF باسم المدرس ورقمه']) for n,f,p in REL]"
+              out.append(l)
+          open('catalog.py','w',encoding='utf-8').write('\n'.join(out))
+          b=open('build.py',encoding='utf-8').read()
+          b2=re.sub(r"PAPER = \{'rel': \{.*?\},\n\s+'phys-ar'","PAPER = {'phys-ar'",b,flags=re.S)
+          assert b2!=b
+          open('build.py','w',encoding='utf-8').write(b2)
+          PY
+      - run: python build.py
+      - run: |
+          git config user.name "tadwin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Religion: new night-before-exam product (9 grades)" || echo none
+          git push
