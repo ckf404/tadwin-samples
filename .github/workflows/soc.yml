@@ -1,0 +1,70 @@
+name: soc-update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  soc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install gdown pillow
+      - run: |
+          rm -f files/soc/*.pdf
+          for p in "01 10Rkfqc26UlpVsgsa_fDIXxT7yj3KaZms" "02 1o1zdUDYieSjGjMFdCaHf-NmrYV6-Xyoe" "03 18AqGJ-npZpRcM_RlIP6HaENMthT_PD7U" "04 1zwKp7ZyJRJEGFZykvYAUqoRctj8gfGuU" "05 1MFmueZDqwUNUvCMgVIpeV8gMU4cc4LH5" "06 1jJWrnqpuu3mzF9HMSgL_Pucr9S8n0TxW" "07 1czLbeM4I7ofiUFTL-RAUwwBYTD_7-i3r" "08 1FZpHSyRWUW2-HueKQPxn7QYWXYNuRo73"; do set -- $p; gdown $2 -O files/soc/$1.pdf; done
+          gdown 1DjdBhY25r8MlqfH4Wy9NqSyjlaZiAbU6 -O /tmp/a.png
+          gdown 1Tk-SoBiCmLQgPJkGz3WdFXumNkLmvYMV -O /tmp/b.png
+          python - <<'PY'
+          from PIL import Image
+          a=Image.open('/tmp/a.png').convert('RGB')
+          b=Image.open('/tmp/b.png').convert('RGB')
+          b=b.resize((a.width,int(b.height*a.width/b.width)))
+          c=Image.new('RGB',(a.width,a.height+b.height),a.getpixel((2,2)))
+          c.paste(a,(0,0))
+          c.paste(b,(0,a.height))
+          c.save('img/soc.png')
+          PY
+          ls -la files/soc img/soc.png
+      - run: |
+          python - <<'PY'
+          import json
+          c=open('catalog.py',encoding='utf-8').read().split('\n')
+          out=[]
+          new=[]
+          G=[('الصف الرابع الابتدائي','01',200,'سعر الباكدج كامل 200 ج (250 ج منفصلين)','سؤال وجواب 51 ص (100 ج) + 30 اختبار شامل 92 ص (150 ج)','نموذج إجابة الاختبارات 65 ص'),
+          ('الصف الخامس الابتدائي','02',200,'سعر الباكدج كامل 200 ج (250 ج منفصلين)','سؤال وجواب 51 ص (100 ج) + 30 اختبار شامل 92 ص (150 ج)','نموذج إجابة الاختبارات 65 ص'),
+          ('الصف السادس الابتدائي','03',200,'سعر الباكدج كامل 200 ج (250 ج منفصلين)','سؤال وجواب 62 ص (100 ج) + 30 اختبار شامل 92 ص (150 ج)','نموذج إجابة الاختبارات 65 ص'),
+          ('الصف الأول الإعدادي','04',225,'سعر الباكدج كامل 225 ج (300 ج منفصلين)','سؤال وجواب 72 ص (100 ج) + 30 اختبار شامل 92 ص (200 ج)','نموذج إجابة الاختبارات 90 ص'),
+          ('الصف الثاني الإعدادي','05',225,'سعر الباكدج كامل 225 ج (300 ج منفصلين)','سؤال وجواب 70 ص (100 ج) + 30 اختبار شامل 107 ص (200 ج)','نموذج إجابة الاختبارات 84 ص'),
+          ('الصف الثالث الإعدادي','06',250,'سعر الباكدج كامل 250 ج (300 ج منفصلين)','سؤال وجواب 79 ص (100 ج) + 30 اختبار شامل 92 ص (200 ج)','نموذج إجابة الاختبارات 96 ص'),
+          ('الصف الأول الثانوي (تاريخ)','07',300,'سعر الباكدج كامل 300 ج','سؤال وجواب 47 ص + ملخصات وخرائط ذهنية 105 ص + 30 اختبار شامل 142 ص','نموذج إجابة الاختبارات 71 ص'),
+          ('تانية بكالوريا (تاريخ)','08',350,'سعر الباكدج كامل 350 ج','خرائط ذهنية 21 ص + المراجعة النهائية والاختبارات 227 ص','نموذج إجابة المراجعة 177 ص')]
+          lines=['soc=[]']
+          for n,f,p,d1,d2,d3 in G:
+              t=('باكدج المراجعة النهائية - دراسات اجتماعية - ' if 'تاريخ' not in n else 'باكدج المراجعة النهائية - تاريخ - ')+n
+              lines.append('soc.append(g(%r,%r,%r,%r,[%r,%r,%r,%r,%r]))'%(n,'%d ج'%p,'files/soc/%s.pdf'%f,t,d1,d2,d3,'PDF باسم ورقم المدرس','عروض الباكدجات في قائمة الأسعار'))
+          done=False
+          for l in c:
+              if l.startswith('SOC=') or l.startswith('soc=[') or l.startswith('soc.append('):
+                  if not done:
+                      out.extend(lines); done=True
+                  continue
+              out.append(l)
+          assert done
+          open('catalog.py','w',encoding='utf-8').write('\n'.join(out))
+          m=json.load(open('meta.json',encoding='utf-8'))
+          for i,mb in enumerate([8.5,6.0,5.9,6.4,7.0,8.5,6.1,3.3],1):
+              m['files/soc/%02d.pdf'%i]={'pages':41,'mb':mb}
+          json.dump(m,open('meta.json','w',encoding='utf-8'))
+          PY
+          python -c "import catalog;print(len([x for x in catalog.CATALOG if x['key']=='soc'][0]['grades']))"
+      - run: python build.py
+      - run: |
+          git config user.name "tadwin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Studies/History: new final-review packages (8 grades)" || echo none
+          git push
