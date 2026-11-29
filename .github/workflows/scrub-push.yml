@@ -12,44 +12,44 @@ jobs:
       - name: Download cleaned PDFs over the old ones
         run: |
           set -e
-          gdown --id 1hSuWewvx7wFcJOoa7_txT2Lhtq8EO0oo -O files/ar/01.pdf || gdown --id 1hSuWewvx7wFcJOoa7_txT2Lhtq8EO0oo -O files/ar/01.pdf
-          gdown --id 1I4EU5DnELVbCrtyh3ss4spEwxrhqs9JL -O files/ar/02.pdf || gdown --id 1I4EU5DnELVbCrtyh3ss4spEwxrhqs9JL -O files/ar/02.pdf
-          gdown --id 17MK3c2HT5dXrJ3kjV13-ng5Ozo-on8YT -O files/ar/03.pdf || gdown --id 17MK3c2HT5dXrJ3kjV13-ng5Ozo-on8YT -O files/ar/03.pdf
-          gdown --id 1wkqgIPkTM0gnsEafDYtowrS9C9hz3kaT -O files/ar/04.pdf || gdown --id 1wkqgIPkTM0gnsEafDYtowrS9C9hz3kaT -O files/ar/04.pdf
-          gdown --id 1-g_p8cqASYuZa5N3sAS5q0NDI8U9uFi0 -O files/ar/05.pdf || gdown --id 1-g_p8cqASYuZa5N3sAS5q0NDI8U9uFi0 -O files/ar/05.pdf
-          gdown --id 1UmverZyaHtSWXkTl3VGgg3ntoQ1n0-eN -O files/ar/06.pdf || gdown --id 1UmverZyaHtSWXkTl3VGgg3ntoQ1n0-eN -O files/ar/06.pdf
-          gdown --id 1x52kT85BuAkjp0RDhl1RW831CglPeLBj -O files/chem/01.pdf || gdown --id 1x52kT85BuAkjp0RDhl1RW831CglPeLBj -O files/chem/01.pdf
-          gdown --id 1hmuB97wxAdZe7wIh7z_wsKFf8trRLUmr -O files/chem/02.pdf || gdown --id 1hmuB97wxAdZe7wIh7z_wsKFf8trRLUmr -O files/chem/02.pdf
-          gdown --id 1WtefXx3ByaP3nl6NYi5evVKmKBYOoZ3b -O files/en/01.pdf || gdown --id 1WtefXx3ByaP3nl6NYi5evVKmKBYOoZ3b -O files/en/01.pdf
-          gdown --id 1dgN0u9WZcYENOkHBFvnfne3fNBF-k0wG -O files/en/02.pdf || gdown --id 1dgN0u9WZcYENOkHBFvnfne3fNBF-k0wG -O files/en/02.pdf
-          gdown --id 1I4eQnHQGK_wQ2tEqtE9OKw3fv-a2SCjf -O files/en/03.pdf || gdown --id 1I4eQnHQGK_wQ2tEqtE9OKw3fv-a2SCjf -O files/en/03.pdf
-          gdown --id 19dTFVlH-Z6dTHaOjsnqmfJQNuYF-CP5J -O files/en/04.pdf || gdown --id 19dTFVlH-Z6dTHaOjsnqmfJQNuYF-CP5J -O files/en/04.pdf
-          gdown --id 19zRaDOroYsXmHVSdO_uTtUkIcSNNfcwi -O files/en/05.pdf || gdown --id 19zRaDOroYsXmHVSdO_uTtUkIcSNNfcwi -O files/en/05.pdf
-          gdown --id 1oEAxmBPqwPdLauk7uLg1sRGN7Sr4D1YX -O files/en/06.pdf || gdown --id 1oEAxmBPqwPdLauk7uLg1sRGN7Sr4D1YX -O files/en/06.pdf
-          gdown --id 12MsAmvTtOoG_NLvvxAxE1YV48hLUsGnW -O files/en/07.pdf || gdown --id 12MsAmvTtOoG_NLvvxAxE1YV48hLUsGnW -O files/en/07.pdf
-          gdown --id 1_ez23_3KK_C-48poGNMXsIc31Yz2Twkd -O files/en/08.pdf || gdown --id 1_ez23_3KK_C-48poGNMXsIc31Yz2Twkd -O files/en/08.pdf
-          gdown --id 1c8GOU537DrbQxAtofP_OHqDSWYY3AbMx -O files/en/09.pdf || gdown --id 1c8GOU537DrbQxAtofP_OHqDSWYY3AbMx -O files/en/09.pdf
-          gdown --id 1sV-Rscs_gmVOdQvfsuBt59WevnftLHnN -O files/math/01.pdf || gdown --id 1sV-Rscs_gmVOdQvfsuBt59WevnftLHnN -O files/math/01.pdf
-          gdown --id 1G3COMuuIUEhayi3v03dYGIgrWAhwx0Z9 -O files/math/02.pdf || gdown --id 1G3COMuuIUEhayi3v03dYGIgrWAhwx0Z9 -O files/math/02.pdf
-          gdown --id 1lY4KFSkgWjS6_I0kFRfu6nRFpeNvPuZ2 -O files/math/03.pdf || gdown --id 1lY4KFSkgWjS6_I0kFRfu6nRFpeNvPuZ2 -O files/math/03.pdf
-          gdown --id 1IoDCSgnUFRSz9yo95tsUIa6h6fUw5W4m -O files/math/04.pdf || gdown --id 1IoDCSgnUFRSz9yo95tsUIa6h6fUw5W4m -O files/math/04.pdf
-          gdown --id 1Nr80ypII_5m5NDyyTK856kDIdL-G5fEP -O files/math/05.pdf || gdown --id 1Nr80ypII_5m5NDyyTK856kDIdL-G5fEP -O files/math/05.pdf
-          gdown --id 1IQtBiRC0HaZOqYUpye94Buu6h2vULjLp -O files/math/06.pdf || gdown --id 1IQtBiRC0HaZOqYUpye94Buu6h2vULjLp -O files/math/06.pdf
-          gdown --id 1SpeYgc9pH77kuTC5qLhTw0U_Zr8kkPxR -O files/math/07.pdf || gdown --id 1SpeYgc9pH77kuTC5qLhTw0U_Zr8kkPxR -O files/math/07.pdf
-          gdown --id 17Y7yPI876NWIYu4hmcm4M3RIMlhTtW2l -O files/math/08.pdf || gdown --id 17Y7yPI876NWIYu4hmcm4M3RIMlhTtW2l -O files/math/08.pdf
-          gdown --id 1EbqG8fu_47AvL-CIOItehIVmAz-QgCoa -O files/math/09.pdf || gdown --id 1EbqG8fu_47AvL-CIOItehIVmAz-QgCoa -O files/math/09.pdf
-          gdown --id 1S5VutMC7uh87n8grcWZ7SkgDUppTh15i -O files/math/10.pdf || gdown --id 1S5VutMC7uh87n8grcWZ7SkgDUppTh15i -O files/math/10.pdf
-          gdown --id 1QsdFdETnra4IJDuwwZuzTg4JpBBL9Eb7 -O files/math/11.pdf || gdown --id 1QsdFdETnra4IJDuwwZuzTg4JpBBL9Eb7 -O files/math/11.pdf
-          gdown --id 1z2LYFL-Wj53BTfvjOQO2L6beyVi2U49C -O files/math/12.pdf || gdown --id 1z2LYFL-Wj53BTfvjOQO2L6beyVi2U49C -O files/math/12.pdf
-          gdown --id 1AFDyAbuyoJeBD5xLFPef5u3w03td0Tru -O files/psy/01.pdf || gdown --id 1AFDyAbuyoJeBD5xLFPef5u3w03td0Tru -O files/psy/01.pdf
-          gdown --id 1G7anSbXotuaSvv7ddF42cePuthiAZ7xC -O files/psy/02.pdf || gdown --id 1G7anSbXotuaSvv7ddF42cePuthiAZ7xC -O files/psy/02.pdf
-          gdown --id 1hfBypKqS-Uc9v5lcJQsEmnfNC7wnpXSi -O files/soc/01.pdf || gdown --id 1hfBypKqS-Uc9v5lcJQsEmnfNC7wnpXSi -O files/soc/01.pdf
-          gdown --id 13bCf-HHCtgVtbxp2WqgX9C6TXVaBDBVk -O files/soc/02.pdf || gdown --id 13bCf-HHCtgVtbxp2WqgX9C6TXVaBDBVk -O files/soc/02.pdf
-          gdown --id 1Tm9o9un_bPmpkA5O_3F9Rvyt0F_SzGwJ -O files/soc/03.pdf || gdown --id 1Tm9o9un_bPmpkA5O_3F9Rvyt0F_SzGwJ -O files/soc/03.pdf
-          gdown --id 1vrR-5IzmbUmrUMBmEhh5x22d68ALWC1w -O files/soc/04.pdf || gdown --id 1vrR-5IzmbUmrUMBmEhh5x22d68ALWC1w -O files/soc/04.pdf
-          gdown --id 1Fr99PsI3WA8CIrKEDDq4zVD1217XTP98 -O files/soc/05.pdf || gdown --id 1Fr99PsI3WA8CIrKEDDq4zVD1217XTP98 -O files/soc/05.pdf
-          gdown --id 1nEQZE1wUTHBeSvwSE1KV_r-49HdLKs9O -O files/soc/06.pdf || gdown --id 1nEQZE1wUTHBeSvwSE1KV_r-49HdLKs9O -O files/soc/06.pdf
-          gdown --id 1lbXzf9DhJe_pm3W7OAu2e2Lnzy7gB5oe -O files/soc/07.pdf || gdown --id 1lbXzf9DhJe_pm3W7OAu2e2Lnzy7gB5oe -O files/soc/07.pdf
+          gdown 1hSuWewvx7wFcJOoa7_txT2Lhtq8EO0oo -O files/ar/01.pdf || gdown 1hSuWewvx7wFcJOoa7_txT2Lhtq8EO0oo -O files/ar/01.pdf
+          gdown 1I4EU5DnELVbCrtyh3ss4spEwxrhqs9JL -O files/ar/02.pdf || gdown 1I4EU5DnELVbCrtyh3ss4spEwxrhqs9JL -O files/ar/02.pdf
+          gdown 17MK3c2HT5dXrJ3kjV13-ng5Ozo-on8YT -O files/ar/03.pdf || gdown 17MK3c2HT5dXrJ3kjV13-ng5Ozo-on8YT -O files/ar/03.pdf
+          gdown 1wkqgIPkTM0gnsEafDYtowrS9C9hz3kaT -O files/ar/04.pdf || gdown 1wkqgIPkTM0gnsEafDYtowrS9C9hz3kaT -O files/ar/04.pdf
+          gdown 1-g_p8cqASYuZa5N3sAS5q0NDI8U9uFi0 -O files/ar/05.pdf || gdown 1-g_p8cqASYuZa5N3sAS5q0NDI8U9uFi0 -O files/ar/05.pdf
+          gdown 1UmverZyaHtSWXkTl3VGgg3ntoQ1n0-eN -O files/ar/06.pdf || gdown 1UmverZyaHtSWXkTl3VGgg3ntoQ1n0-eN -O files/ar/06.pdf
+          gdown 1x52kT85BuAkjp0RDhl1RW831CglPeLBj -O files/chem/01.pdf || gdown 1x52kT85BuAkjp0RDhl1RW831CglPeLBj -O files/chem/01.pdf
+          gdown 1hmuB97wxAdZe7wIh7z_wsKFf8trRLUmr -O files/chem/02.pdf || gdown 1hmuB97wxAdZe7wIh7z_wsKFf8trRLUmr -O files/chem/02.pdf
+          gdown 1WtefXx3ByaP3nl6NYi5evVKmKBYOoZ3b -O files/en/01.pdf || gdown 1WtefXx3ByaP3nl6NYi5evVKmKBYOoZ3b -O files/en/01.pdf
+          gdown 1dgN0u9WZcYENOkHBFvnfne3fNBF-k0wG -O files/en/02.pdf || gdown 1dgN0u9WZcYENOkHBFvnfne3fNBF-k0wG -O files/en/02.pdf
+          gdown 1I4eQnHQGK_wQ2tEqtE9OKw3fv-a2SCjf -O files/en/03.pdf || gdown 1I4eQnHQGK_wQ2tEqtE9OKw3fv-a2SCjf -O files/en/03.pdf
+          gdown 19dTFVlH-Z6dTHaOjsnqmfJQNuYF-CP5J -O files/en/04.pdf || gdown 19dTFVlH-Z6dTHaOjsnqmfJQNuYF-CP5J -O files/en/04.pdf
+          gdown 19zRaDOroYsXmHVSdO_uTtUkIcSNNfcwi -O files/en/05.pdf || gdown 19zRaDOroYsXmHVSdO_uTtUkIcSNNfcwi -O files/en/05.pdf
+          gdown 1oEAxmBPqwPdLauk7uLg1sRGN7Sr4D1YX -O files/en/06.pdf || gdown 1oEAxmBPqwPdLauk7uLg1sRGN7Sr4D1YX -O files/en/06.pdf
+          gdown 12MsAmvTtOoG_NLvvxAxE1YV48hLUsGnW -O files/en/07.pdf || gdown 12MsAmvTtOoG_NLvvxAxE1YV48hLUsGnW -O files/en/07.pdf
+          gdown 1_ez23_3KK_C-48poGNMXsIc31Yz2Twkd -O files/en/08.pdf || gdown 1_ez23_3KK_C-48poGNMXsIc31Yz2Twkd -O files/en/08.pdf
+          gdown 1c8GOU537DrbQxAtofP_OHqDSWYY3AbMx -O files/en/09.pdf || gdown 1c8GOU537DrbQxAtofP_OHqDSWYY3AbMx -O files/en/09.pdf
+          gdown 1sV-Rscs_gmVOdQvfsuBt59WevnftLHnN -O files/math/01.pdf || gdown 1sV-Rscs_gmVOdQvfsuBt59WevnftLHnN -O files/math/01.pdf
+          gdown 1G3COMuuIUEhayi3v03dYGIgrWAhwx0Z9 -O files/math/02.pdf || gdown 1G3COMuuIUEhayi3v03dYGIgrWAhwx0Z9 -O files/math/02.pdf
+          gdown 1lY4KFSkgWjS6_I0kFRfu6nRFpeNvPuZ2 -O files/math/03.pdf || gdown 1lY4KFSkgWjS6_I0kFRfu6nRFpeNvPuZ2 -O files/math/03.pdf
+          gdown 1IoDCSgnUFRSz9yo95tsUIa6h6fUw5W4m -O files/math/04.pdf || gdown 1IoDCSgnUFRSz9yo95tsUIa6h6fUw5W4m -O files/math/04.pdf
+          gdown 1Nr80ypII_5m5NDyyTK856kDIdL-G5fEP -O files/math/05.pdf || gdown 1Nr80ypII_5m5NDyyTK856kDIdL-G5fEP -O files/math/05.pdf
+          gdown 1IQtBiRC0HaZOqYUpye94Buu6h2vULjLp -O files/math/06.pdf || gdown 1IQtBiRC0HaZOqYUpye94Buu6h2vULjLp -O files/math/06.pdf
+          gdown 1SpeYgc9pH77kuTC5qLhTw0U_Zr8kkPxR -O files/math/07.pdf || gdown 1SpeYgc9pH77kuTC5qLhTw0U_Zr8kkPxR -O files/math/07.pdf
+          gdown 17Y7yPI876NWIYu4hmcm4M3RIMlhTtW2l -O files/math/08.pdf || gdown 17Y7yPI876NWIYu4hmcm4M3RIMlhTtW2l -O files/math/08.pdf
+          gdown 1EbqG8fu_47AvL-CIOItehIVmAz-QgCoa -O files/math/09.pdf || gdown 1EbqG8fu_47AvL-CIOItehIVmAz-QgCoa -O files/math/09.pdf
+          gdown 1S5VutMC7uh87n8grcWZ7SkgDUppTh15i -O files/math/10.pdf || gdown 1S5VutMC7uh87n8grcWZ7SkgDUppTh15i -O files/math/10.pdf
+          gdown 1QsdFdETnra4IJDuwwZuzTg4JpBBL9Eb7 -O files/math/11.pdf || gdown 1QsdFdETnra4IJDuwwZuzTg4JpBBL9Eb7 -O files/math/11.pdf
+          gdown 1z2LYFL-Wj53BTfvjOQO2L6beyVi2U49C -O files/math/12.pdf || gdown 1z2LYFL-Wj53BTfvjOQO2L6beyVi2U49C -O files/math/12.pdf
+          gdown 1AFDyAbuyoJeBD5xLFPef5u3w03td0Tru -O files/psy/01.pdf || gdown 1AFDyAbuyoJeBD5xLFPef5u3w03td0Tru -O files/psy/01.pdf
+          gdown 1G7anSbXotuaSvv7ddF42cePuthiAZ7xC -O files/psy/02.pdf || gdown 1G7anSbXotuaSvv7ddF42cePuthiAZ7xC -O files/psy/02.pdf
+          gdown 1hfBypKqS-Uc9v5lcJQsEmnfNC7wnpXSi -O files/soc/01.pdf || gdown 1hfBypKqS-Uc9v5lcJQsEmnfNC7wnpXSi -O files/soc/01.pdf
+          gdown 13bCf-HHCtgVtbxp2WqgX9C6TXVaBDBVk -O files/soc/02.pdf || gdown 13bCf-HHCtgVtbxp2WqgX9C6TXVaBDBVk -O files/soc/02.pdf
+          gdown 1Tm9o9un_bPmpkA5O_3F9Rvyt0F_SzGwJ -O files/soc/03.pdf || gdown 1Tm9o9un_bPmpkA5O_3F9Rvyt0F_SzGwJ -O files/soc/03.pdf
+          gdown 1vrR-5IzmbUmrUMBmEhh5x22d68ALWC1w -O files/soc/04.pdf || gdown 1vrR-5IzmbUmrUMBmEhh5x22d68ALWC1w -O files/soc/04.pdf
+          gdown 1Fr99PsI3WA8CIrKEDDq4zVD1217XTP98 -O files/soc/05.pdf || gdown 1Fr99PsI3WA8CIrKEDDq4zVD1217XTP98 -O files/soc/05.pdf
+          gdown 1nEQZE1wUTHBeSvwSE1KV_r-49HdLKs9O -O files/soc/06.pdf || gdown 1nEQZE1wUTHBeSvwSE1KV_r-49HdLKs9O -O files/soc/06.pdf
+          gdown 1lbXzf9DhJe_pm3W7OAu2e2Lnzy7gB5oe -O files/soc/07.pdf || gdown 1lbXzf9DhJe_pm3W7OAu2e2Lnzy7gB5oe -O files/soc/07.pdf
       - name: Commit and push
         run: |
           git config user.name "tadwin-bot"
