@@ -14,8 +14,8 @@ jobs:
       - run: pip install gdown
       - run: |
           rm -f files/rel/*.pdf
-          for p in "01 1fbFPedPTrliREtfONSdAoPGBZCEuwax9" "02 12WuEc7EBeMcG2fA3neK8FDt5q98h6L_2" "03 1WRbauQIRQ2PZSEfy4vZ6aF9lhJUhea4-" "04 12AJhS7TSbrvJChVyy1ikSOvAWcCiV6xN" "05 1Z7wj8MD5a9V9VpFPR0qxr6F-gadxRrI9" "06 1fh9cv2S9gG6wiByybVueoF5Ed_Hy9iy2" "07 1tV4a5HQxfb2id1UawC8gXMsb5IkILLYo" "08 1_yDzhKnqVxM8zAYZnICBHxc_ylnkmeTe" "09 1aqlkz5dc8hEN7emalBecQ3poATLzDtvB"; do set -- $p; gdown --id $2 -O files/rel/$1.pdf; done
-          gdown --id 1b7rax1zTgR2xgRu1XBBiNB7a9EkfETos -O img/rel.png
+          for p in "01 1fbFPedPTrliREtfONSdAoPGBZCEuwax9" "02 12WuEc7EBeMcG2fA3neK8FDt5q98h6L_2" "03 1WRbauQIRQ2PZSEfy4vZ6aF9lhJUhea4-" "04 12AJhS7TSbrvJChVyy1ikSOvAWcCiV6xN" "05 1Z7wj8MD5a9V9VpFPR0qxr6F-gadxRrI9" "06 1fh9cv2S9gG6wiByybVueoF5Ed_Hy9iy2" "07 1tV4a5HQxfb2id1UawC8gXMsb5IkILLYo" "08 1_yDzhKnqVxM8zAYZnICBHxc_ylnkmeTe" "09 1aqlkz5dc8hEN7emalBecQ3poATLzDtvB"; do set -- $p; gdown $2 -O files/rel/$1.pdf; done
+          gdown 1b7rax1zTgR2xgRu1XBBiNB7a9EkfETos -O img/rel.png
           ls -la files/rel img/rel.png
       - run: |
           python - <<'PY'
