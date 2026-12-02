@@ -1,0 +1,30 @@
+name: scien-add
+on:
+  push:
+    paths:
+      - '.github/workflows/scien.yml'
+permissions:
+  contents: write
+jobs:
+  scien:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install gdown
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          mkdir -p files/scien
+          for p in "01 1IvycXtvw0rXRn79lXLsLNEj5sZ4RootN" "02 1jKQj1bv-m-4WHMHLQVDzCBOsap6iuXQR" "03 1kuIXUlQG8XW7u_v4OsnhgS0NHe2S0Jei" "04 1EmCg2edThAroTVwL7P44ZuXaXiQXNX7R" "05 1YjzucYBbjFHlvACd7nzKK3zgc17DLJ_x" "06 1Syu_ME6t4haMjp-5VUene6B81pi8E6G7" "07 1boNPUSupz_5UBLAwOYZEv68zwRW5xSLZ"; do set -- $p; gdown $2 -O files/scien/$1.pdf; done
+          gdown 1gj0TcsAkC1KBWGnX-fwVwobfvFFo7tyc -O img/scien.png
+          gdown 1R-uyMXdgVgfznfVr8CsrP-G6GKSzzNpV -O /tmp/patch.py
+          python /tmp/patch.py
+          python build.py
+          ls -la files/scien img/scien.png
+          git config user.name "tadwin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add science English (languages) packages, 7 grades"
+          git push
