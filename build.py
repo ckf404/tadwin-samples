@@ -26,8 +26,11 @@ for i, s in enumerate(CATALOG):
         f = x['file']
         m = META.get(f, {}) if f else {}
         pp = PAPER.get(s['key'], {}).get(x['g'])
-        gl.append({'g': x['g'], 'price': x['price'], 'pp': ('%d ج' % pp) if pp else None, 'file': f, 'title': x['title'], 'details': x['details'], 'rows': x['rows'],
-                   'pages': m.get('pages'), 'mb': m.get('mb')})
+        gd = {'g': x['g'], 'price': x['price'], 'pp': ('%d ج' % pp) if pp else None, 'file': f, 'title': x['title'], 'details': x['details'], 'rows': x['rows'],
+                   'pages': m.get('pages'), 'mb': m.get('mb')}
+        if x.get('extra'):
+            gd['extra'] = x['extra']
+        gl.append(gd)
     data.append({'key': s['key'], 'name': s['name'], 'icon': s['icon'], 'cover': s['cover'], 'color': s.get('color') or COLORS[_ci % len(COLORS)], 'grades': gl, 'paper': s['key'] in PAPER})
 DATA = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 import base64
@@ -91,6 +94,7 @@ var d=m==='pdf'?g.details.slice():[];if(g.file&&m==='pdf'){d.push('العينة:
 if(m==='paper'&&p)d.push(s.key==='rel'?'نسخة مطبوعة A4 بغلاف كامل':'نسخة ورقية مطبوعة');
 if(d.length){h+='<div class="box"><b>التفاصيل</b><ul>';d.forEach(function(x){h+='<li>'+e(x)+'</li>'});h+='</ul></div>'}
 if(g.file){h+='<div class="acts"><a class="o" href="'+g.file+'" target="_blank">📄 فتح العينة</a>'+(m==='pdf'?'<a class="d" href="'+g.file+'" download>⬇️ تحميل</a>':'')+'</div>'}else{h+='<div class="nof">العينة المجانية للصف ده مش متاحة دلوقتي</div>'}
+if(g.extra&&g.extra.length&&m==='pdf'){g.extra.forEach(function(x){h+='<div class="acts"><a class="o" href="'+x[1]+'" target="_blank">'+e(x[0])+'</a></div>'})}
 h+='<button class="big a'+(inc?' on':'')+'" data-add="'+i+'/'+j+'">'+(inc?'✅ في طلبي (اضغط للإزالة)':'➕ ضيف لطلبي')+'</button>';
 h+='<a class="big r" href="'+mlink(oneMsg(m,i,j))+'" target="_blank" rel="noopener" data-msg="'+e(oneMsg(m,i,j))+'">🛒 اطلب ده بس</a></div>';app.innerHTML=h}
 function cartv(){var h='<button class="back" data-h="#/'+pre(lastMode)+'">⬅️ كمّل اختيار</button><div class="step">🛒 طلبي</div>';
