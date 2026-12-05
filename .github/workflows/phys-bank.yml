@@ -1,0 +1,26 @@
+name: phys-bank
+on:
+  push:
+    paths:
+      - '.github/workflows/phys-bank.yml'
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install gdown
+      - run: |
+          gdown 1wkqr9Vsd-Fhc_g6S_UJf29qXF6WL_4kR -O /tmp/pb.zip
+          unzip -o /tmp/pb.zip -d .
+          rm -rf __pycache__
+          git config user.name "tadwin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm -q .github/workflows/phys-bank.yml
+          git add -A
+          git commit -m "Add Physics question bank samples (phys-bank)"
+          git push
