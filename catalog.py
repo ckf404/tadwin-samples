@@ -5,7 +5,7 @@ E1,E2,E3='الصف الأول الإعدادي','الصف الثاني الإع�
 def g(name,price=None,file=None,title=None,details=None,rows=None,pages=None,extra=None):
     return dict(g=name,price=price,file=file,title=title,details=details or [],rows=rows or [],cpages=pages,extra=extra or [])
 def mathg(lang,pref):
-    pr={P4:100,P5:100,P6:100,E1:120,E2:120,E3:150}
+    pr=({P4:150,P5:150,P6:150,E1:170,E2:170,E3:200} if lang=='en' else {P4:100,P5:100,P6:100,E1:120,E2:120,E3:150})
     f={P4:'09',P5:'07',P6:'11',E1:'01',E2:'05',E3:'03'} if lang=='en' else {P4:'10',P5:'08',P6:'12',E1:'02',E2:'06',E3:'04'}
     out=[]
     for n in (P4,P5,P6,E1,E2,E3):
