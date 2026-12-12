@@ -41,8 +41,8 @@ scien.append(g('الصف الثاني الإعدادي','400 ج','files/scien/05
 scien.append(g('الصف الثالث الإعدادي','400 ج','files/scien/06.pdf','باكدج العلوم بالإنجليزي (لغات) - الصف الثالث الإعدادي - الترم الأول',['سعر الباكدج كامل 400 ج', 'الباكدج كله 846 صفحة PDF', 'ملخص دروس وخرائط ذهنية 28 ص + بنك أسئلة 281 ص + نموذج إجابة 257 ص', 'سؤال وجواب 86 ص + 30 اختبار شامل 102 ص + نموذج إجابة الاختبارات 92 ص', 'PDF باسم ورقم المدرس']))
 scien.append(g('الصف الأول الثانوي (علوم متكاملة)','550 ج','files/scien/07.pdf','باكدج العلوم بالإنجليزي (لغات) - الصف الأول الثانوي (علوم متكاملة) - الترم الأول',['سعر الباكدج كامل 550 ج', 'الباكدج كله 669 صفحة PDF', 'ملخص دروس وخرائط ذهنية 33 ص + بنك أسئلة 210 ص + نموذج إجابة 181 ص', 'سؤال وجواب 61 ص + 30 اختبار شامل 98 ص + نموذج إجابة الاختبارات 86 ص', 'PDF باسم ورقم المدرس']))
 CATALOG=[
- dict(key='math-ar',name='رياضيات بالعربي',icon='➗',cover='img/math.png',grades=mathg('ar','')),
- dict(key='math-en',name='رياضيات بالإنجليزي',icon='🧮',cover='img/math.png',grades=mathg('en','')),
+ dict(key='math-ar',name='رياضيات بالعربي',icon='➗',cover='img/math.svg',grades=mathg('ar','')),
+ dict(key='math-en',name='رياضيات بالإنجليزي',icon='🧮',cover='img/math.svg',grades=mathg('en','')),
  dict(key='sci',name='علوم',icon='🔬',cover='img/sci.png',grades=sci),
  dict(key='sci-en',name='علوم إنجليزي (لغات)',icon='🧬',cover='img/scien.png',color='#b45309',grades=scien),
  dict(key='ar',name='لغة عربية',icon='📖',cover='img/ar.png',grades=ar),
